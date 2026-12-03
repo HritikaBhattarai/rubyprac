@@ -1,0 +1,68 @@
+
+<div class="feed-container">
+  <h1>Instapost</h1>
+
+  <% if current_user %>
+    <p style="text-align: center;">
+      Welcome, <strong><%= current_user.username %></strong>!
+    </p>
+    <p style="text-align: center;">
+      <%= link_to "＋ Create New Post", new_post_path %>
+    </p>
+  <% else %>
+    <p style="text-align: center;">
+      <%= link_to "Sign Up", signup_path %> |
+      <%= link_to "Login", login_path %>
+    </p>
+  <% end %>
+
+  <h2>Latest Posts</h2>
+
+  <% if @posts.any? %>
+    <% @posts.each do |post| %>
+      <div class="post-card">
+
+        <div class="post-header">
+          <% if post.user.photo.attached? %>
+            <%= image_tag post.user.photo, class: "profile-photo" %>
+          <% else %>
+            <span>👤</span>
+          <% end %>
+
+          <span><%= post.user.username %></span>
+        </div>
+
+        <% if post.photo.attached? %>
+          <%= image_tag post.photo, class: "post-image" %>
+        <% end %>
+
+        <div class="post-content">
+          <div class="post-description">
+            <strong><%= post.user.username %></strong>
+            <%= post.description %>
+          </div>
+
+          <div class="post-date">
+            <%= time_ago_in_words(post.created_at) %> ago
+          </div>
+        </div>
+
+        <% if current_user && post.user_id == current_user.id %>
+          <div class="post-actions">
+            <%= link_to "Edit Post", edit_post_path(post), class: "edit-button" %>
+
+            <%= button_to "Delete Post",
+                post_path(post),
+                method: :delete,
+                form: { data: { turbo_confirm: "Are you sure?" } } %>
+          </div>
+        <% end %>
+
+      </div>
+    <% end %>
+  <% else %>
+    <p style="text-align: center;">
+      No posts yet. Be the first to share a photo!
+    </p>
+  <% end %>
+</div>

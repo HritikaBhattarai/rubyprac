@@ -1,0 +1,9 @@
+.env*
+config/master.key
+*.sqlite3
+log/
+tmp/
+vendor/bundle/
+.bundle/
+coverage/
+.DS_Store

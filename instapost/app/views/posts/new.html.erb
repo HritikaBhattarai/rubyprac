@@ -1,0 +1,27 @@
+
+<div class="form-container">
+  <h2>Share a New Photo</h2>
+
+  <% if @post.errors.any? %>
+    <div class="error">
+      <% @post.errors.full_messages.each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= form_with model: @post do |form| %>
+    <div>
+      <%= form.label :photo, "Choose a Photo" %>
+      <%= form.file_field :photo, accept: "image/*", required: true %>
+    </div>
+
+    <div>
+      <%= form.label :description %>
+      <%= form.text_area :description, rows: 8,
+          placeholder: "Write something about your photo..." %>
+    </div>
+
+    <%= form.submit "Share Post" %>
+  <% end %>
+</div>

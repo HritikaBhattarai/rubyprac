@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Instapost</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+
+  <style>
+    
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fafafa;
+  color: #262626;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+nav {
+  background: white;
+  border-bottom: 1px solid #dbdbdb;
+  padding: 14px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #262626;
+  margin-right: 15px;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: bold;
+}
+
+nav button,
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.notice {
+  color: #15803d;
+  text-align: center;
+}
+
+.alert,
+.error {
+  color: #dc2626;
+}
+
+.form-container {
+  max-width: 460px;
+  margin: 45px auto;
+  padding: 30px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.form-container h1,
+.form-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.form-container label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.form-container input:not([type="submit"]),
+.form-container textarea,
+.form-container input[type="file"] {
+  width: 100%;
+  padding: 11px;
+  margin-bottom: 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.form-container textarea {
+  resize: vertical;
+}
+
+.form-container input[type="submit"] {
+  width: 100%;
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.form-container input[type="submit"]:hover {
+  background: #1d4ed8;
+}
+
+.feed-container {
+  max-width: 650px;
+  margin: 35px auto;
+  padding: 0 15px;
+}
+
+.feed-container h1 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.post-card {
+  background: white;
+  border: 1px solid #dbdbdb;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.post-header {
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: bold;
+}
+
+.profile-photo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.post-image {
+  width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+  display: block;
+  background: #f3f4f6;
+}
+
+.post-content {
+  padding: 15px;
+}
+
+.post-description {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.post-date {
+  color: #888;
+  font-size: 12px;
+}
+
+.post-actions {
+  padding: 0 15px 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.post-actions a {
+  text-decoration: none;
+  color: #2563eb;
+}
+
+.post-actions form {
+  display: inline;
+}
+
+.post-actions button {
+  background: #dc2626;
+}
+
+.post-actions .edit-button {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.post-actions .edit-button:hover {
+  background: #1d4ed8;
+}
+
+.post-actions button {
+  background: #dc2626;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.post-actions button:hover {
+  background: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  nav {
+    padding: 14px 5%;
+  }
+
+  .form-container {
+    margin: 25px 15px;
+  }
+
+  .feed-container {
+    margin-top: 20px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <nav>
+    <%= link_to "Instapost", root_path, class: "brand" %>
+
+    <div>
+      <% if current_user %>
+        <span>Hi, <%= current_user.username %></span>
+        <%= link_to "New Post", new_post_path %>
+        <%= button_to "Logout", logout_path, method: :delete %>
+      <% else %>
+        <%= link_to "Sign Up", signup_path %>
+        <%= link_to "Login", login_path %>
+      <% end %>
+    </div>
+  </nav>
+
+  <% if notice %>
+    <p class="notice"><%= notice %></p>
+  <% end %>
+
+  <% if alert %>
+    <p class="alert"><%= alert %></p>
+  <% end %>
+
+  <%= yield %>
+</body>
+</html>

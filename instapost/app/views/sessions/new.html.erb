@@ -1,0 +1,25 @@
+<div class="form-container">
+  <h1>Instapost</h1>
+  <h2>Login to your account</h2>
+
+  <% if alert %>
+    <p class="error"><%= alert %></p>
+  <% end %>
+
+  <%= form_with url: sessions_path, method: :post do |form| %>
+    <div>
+      <%= form.label :email %>
+      <%= form.email_field :email, required: true %>
+    </div>
+
+    <div>
+      <%= form.label :password %>
+      <%= form.password_field :password, required: true %>
+    </div>
+
+    <%= form.submit "Login" %>
+  <% end %>
+
+  <p>Don't have an account?</p>
+  <%= link_to "Sign up", signup_path %>
+</div>
